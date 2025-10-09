@@ -11,4 +11,10 @@ class StoreController extends Controller
         $products = Product::with('category')->latest()->paginate(8);
         return view('store.index', compact('products'));
     }
+
+    public function show($id)
+    {
+    $product = Product::with('category')->findOrFail($id);
+    return view('store.show', compact('product'));
+    }
 }

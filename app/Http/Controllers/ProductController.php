@@ -28,25 +28,28 @@ class ProductController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        $product = new Product($request->validated([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'price' => 'required|numeric|min:0',
-            'quantity' => 'required|integer|min:0',
-            'category_id' => 'required|exists:categories,id',// exist in category tabel in collomn id
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]));
-       
-         
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('products', 'public');
-            $product->image = $imagePath;
-        }
-        $product->save();
-        return redirect()->route('products.index')->with('success', 'Product created successfully!');
+   public function store(Request $request)
+{
+    $validatedData = $request->validate([
+        'name' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'price' => 'required|numeric|min:0',
+        'quantity' => 'required|integer|min:0',
+        'category_id' => 'required|exists:categories,id',
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+    ]);
+
+    $product = new Product($validatedData);
+
+    if ($request->hasFile('image')) {
+        $imagePath = $request->file('image')->store('products', 'public');
+        $product->image = $imagePath;
     }
+
+    $product->save();
+
+    return redirect()->route('products.index')->with('success', 'Product created successfully!');
+}
 
     /**
      * Display the specified resource.

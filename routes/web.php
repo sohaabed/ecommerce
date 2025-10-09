@@ -23,5 +23,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::get('/', [StoreController::class, 'index'])->name('store.index');
+Route::get('/product/{id}', [StoreController::class, 'show'])->name('store.show');
+
 
 require __DIR__.'/auth.php';

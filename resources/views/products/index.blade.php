@@ -33,11 +33,9 @@
                     <td>{{ $product->price }}</td>
                     <td>{{ $product->quantity }}</td>
                     <td>
-                        @if ($product->image)
-                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" width="80">
-                        @else
-                            <span class="text-muted">No image</span>
-                        @endif
+                        
+                            <img src="{{ $product->image_url }}" alt="{{ $product->name }}" width="80">
+                        
                     </td>
                     <td>
                         <a href="{{ route('products.edit', $product->id) }}" class="btn btn-sm btn-warning">Edit</a>

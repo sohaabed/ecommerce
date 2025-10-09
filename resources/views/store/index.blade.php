@@ -8,11 +8,9 @@
         @foreach ($products as $product)
             <div class="col-md-3">
                 <div class="card h-100 shadow-sm">
-                    @if ($product->image)
-                        <img src="{{ asset('storage/' . $product->image) }}" class="card-img-top" alt="{{ $product->name }}">
-                    @else
-                        <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top" alt="No image">
-                    @endif
+                    
+                        <img src="{{ $product->image_url }}" class="card-img-top" alt="{{ $product->name }}">
+                   
 
                     <div class="card-body">
                         <h5 class="card-title">{{ $product->name }}</h5>
@@ -21,7 +19,8 @@
                     </div>
 
                     <div class="card-footer bg-white border-0 text-center">
-                        <button class="btn btn-sm btn-primary">View Details</button>
+                       <a href="{{ route('store.show', $product->id) }}" class="btn btn-sm btn-primary">View Details</a>
+
                     </div>
                 </div>
             </div>
